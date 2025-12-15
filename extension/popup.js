@@ -9,7 +9,7 @@ const toggle = document.getElementById("toggle");
 function setLoading(isLoading) {
   toggle.disabled = isLoading;
   if (isLoading) {
-    statusText.textContent = "Updating…";
+    statusText.textContent = "Mise à jour…";
     pill.classList.add("muted");
   } else {
     pill.classList.remove("muted");
@@ -18,23 +18,23 @@ function setLoading(isLoading) {
 
 function applyState(enabled) {
   toggle.checked = enabled;
-  statusText.textContent = enabled ? "On" : "Off";
+  statusText.textContent = enabled ? "Activé" : "Désactivé";
 
   if (enabled) {
     pill.classList.remove("off");
-    pillTitle.textContent = "Opt-out is active";
-    pillCopy.textContent = "Analytics events are suppressed for employees.";
+    pillTitle.textContent = "Opt-out actif";
+    pillCopy.textContent = "Les événements analytics sont bloqués pour les employés.";
   } else {
     pill.classList.add("off");
-    pillTitle.textContent = "Opt-out is off";
-    pillCopy.textContent = "Analytics events may still be recorded.";
+    pillTitle.textContent = "Opt-out désactivé";
+    pillCopy.textContent = "Les événements analytics peuvent encore être envoyés.";
   }
 }
 
 function showError(message) {
-  statusText.textContent = "Error";
+  statusText.textContent = "Erreur";
   pill.classList.add("off");
-  pillTitle.textContent = "Something went wrong";
+  pillTitle.textContent = "Un problème est survenu";
   pillCopy.textContent = message;
 }
 
@@ -85,4 +85,5 @@ toggle.addEventListener("change", (event) => {
 });
 
 init().catch((error) => showError(error.message));
+
 

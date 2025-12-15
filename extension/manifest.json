@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Odysway Employee Mode",
-  "description": "Toggle employee mode to set an opt-out cookie and keep Odysway analytics clean.",
+  "name": "Yuzu Shield - Mode Employé Odysway",
+  "description": "Active un mode employé pour poser un cookie d'opt-out et éviter de polluer les analytics Odysway.",
   "version": "0.1.0",
   "action": {
     "default_title": "Odysway Employee Mode",

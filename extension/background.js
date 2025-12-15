@@ -11,7 +11,7 @@ const cookieTargets = [
 ];
 
 const badgeColors = {
-  on: "#22c55e",
+  on: "#f59e0b",
   off: "#9ca3af"
 };
 
@@ -43,7 +43,7 @@ async function setCookieForTarget(target) {
       secure: target.url.startsWith("https")
     });
   } catch (error) {
-    console.warn("Unable to set cookie for target", target, error);
+    console.warn("Impossible d'enregistrer le cookie pour", target, error);
     throw error;
   }
 }
@@ -55,7 +55,7 @@ async function clearCookieForTarget(target) {
       name: COOKIE_NAME
     });
   } catch (error) {
-    console.warn("Unable to clear cookie for target", target, error);
+    console.warn("Impossible de supprimer le cookie pour", target, error);
     throw error;
   }
 }
@@ -74,7 +74,7 @@ async function updateBadge(enabled) {
     await browserApi.action.setBadgeText({ text });
     await browserApi.action.setBadgeBackgroundColor({ color });
   } catch (error) {
-    console.warn("Unable to update badge", error);
+    console.warn("Impossible de mettre à jour le badge", error);
   }
 }
 
@@ -92,12 +92,14 @@ async function initialize() {
 }
 
 browserApi.runtime.onInstalled.addListener(() => {
-  initialize().catch((error) => console.error("Init failed", error));
+  initialize().catch((error) => console.error("Initialisation échouée", error));
 });
 
 if (browserApi.runtime.onStartup) {
   browserApi.runtime.onStartup.addListener(() => {
-    initialize().catch((error) => console.error("Startup sync failed", error));
+    initialize().catch((error) =>
+      console.error("Synchronisation au démarrage échouée", error)
+    );
   });
 }
 
@@ -107,7 +109,9 @@ browserApi.storage.onChanged.addListener((changes, area) => {
   const normalized = Boolean(newValue);
   syncCookies(normalized)
     .then(() => updateBadge(normalized))
-    .catch((error) => console.error("Failed to react to storage change", error));
+    .catch((error) =>
+      console.error("Mise à jour après changement de stockage échouée", error)
+    );
 });
 
 browserApi.runtime.onMessage.addListener((message, _sender, sendResponse) => {
