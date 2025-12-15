@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odysway Employee Mode</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header class="header">
+        <div class="mark">
+          <div class="dot"></div>
+        </div>
+        <div>
+          <p class="eyebrow">Odysway employee</p>
+          <h1>Analytics shield</h1>
+        </div>
+      </header>
+
+      <p class="lede">
+        Toggle employee mode to set the opt-out cookie used by the Odysway app
+        to disable analytics and search tracking.
+      </p>
+
+      <section class="control">
+        <label class="switch">
+          <input type="checkbox" id="toggle" />
+          <span class="slider"></span>
+        </label>
+        <div class="status">
+          <p class="label">Employee mode</p>
+          <p id="statusText" class="value muted">Checking…</p>
+        </div>
+      </section>
+
+      <section id="pill" class="pill off">
+        <div class="indicator"></div>
+        <div>
+          <p class="pill-title" id="pillTitle">Opt-out is off</p>
+          <p class="pill-copy" id="pillCopy">
+            Analytics events may still be recorded.
+          </p>
+        </div>
+      </section>
+
+      <p class="hint">
+        Cookie name: <code>odysway_employee_optout=1</code> for
+        <code>odysway.com</code> and <code>localhost:3000</code>.
+      </p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
+

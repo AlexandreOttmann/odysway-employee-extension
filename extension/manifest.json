@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Odysway Employee Mode",
+  "description": "Toggle employee mode to set an opt-out cookie and keep Odysway analytics clean.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Odysway Employee Mode",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "cookies"],
+  "host_permissions": [
+    "https://*.odysway.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "minimum_chrome_version": "114",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "employee-mode@odysway.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}
+
